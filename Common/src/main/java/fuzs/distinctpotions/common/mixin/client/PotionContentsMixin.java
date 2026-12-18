@@ -3,6 +3,7 @@ package fuzs.distinctpotions.common.mixin.client;
 import fuzs.distinctpotions.common.DistinctPotions;
 import fuzs.distinctpotions.common.config.ClientConfig;
 import net.minecraft.core.Holder;
+import net.minecraft.util.CommonColors;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.alchemy.Potion;
 import net.minecraft.world.item.alchemy.PotionContents;
@@ -26,7 +27,7 @@ abstract class PotionContentsMixin {
             // Only checking for an empty effects list is not enough as it will also recolor water bottles.
             if (this.is(Potions.AWKWARD) || this.is(Potions.THICK) || this.is(Potions.MUNDANE)) {
                 DyeColor dyeColor = DistinctPotions.CONFIG.get(ClientConfig.class).basePotionsColor;
-                callback.setReturnValue(dyeColor.getTextureDiffuseColor());
+                callback.setReturnValue(CommonColors.TEXTURE_TINT_COLORS.pick(dyeColor));
             }
         }
     }
